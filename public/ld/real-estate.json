@@ -1,0 +1,8 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Danh sách bất động sản",
+  "description": "Danh sách bất động sản tại ???",
+  "url": "https://???/real-estate.html",
+  "isPartOf": { "@type": "WebSite", "name": "???", "url": "https://???/" }
+}

@@ -1,0 +1,7 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Chi tiết bất động sản",
+  "url": "https://???/property-detail.html",
+  "isPartOf": { "@type": "WebSite", "name": "???", "url": "https://???/" }
+}

@@ -1,0 +1,155 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().data.role == 'admin' &&
+        userDoc().data.get('disabled', false) != true;
+    }
+
+    function isNotDisabled() {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        userDoc().data.get('disabled', false) != true;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function isValidPropertyCategory(listingType, category) {
+      return (listingType == 'sale' && category in ['can-ho', 'nha-pho', 'biet-thu', 'dat-nen', 'van-phong', 'mat-bang-kd'])
+        || (listingType == 'rent' && category in ['can-ho', 'nha-o', 'mat-bang', 'van-phong', 'kho-xuong']);
+    }
+
+    function isValidPropertyData() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['title', 'price', 'area', 'address', 'category', 'status', 'images', 'listingType'])
+        && data.keys().hasOnly(['title', 'price', 'area', 'address', 'category', 'description', 'featured', 'status', 'listingType', 'images', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.price is number && data.price >= 0 && data.price <= 1000000000000
+        && data.area is number && data.area > 0 && data.area <= 1000000
+        && data.address is string && data.address.size() > 0 && data.address.size() <= 300
+        && data.listingType in ['sale', 'rent']
+        && isValidPropertyCategory(data.listingType, data.category)
+        && data.status in ['published', 'hidden']
+        && data.images is list && data.images.size() >= 1 && data.images.size() <= 20
+        && (!('featured' in data) || data.featured is bool)
+        && (!('description' in data) || (data.description is string && data.description.size() <= 20000));
+    }
+
+    function isValidPropertyUpdate() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['title', 'price', 'area', 'address', 'category', 'description', 'featured', 'status', 'listingType', 'images', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.price is number && data.price >= 0 && data.price <= 1000000000000
+        && data.area is number && data.area > 0 && data.area <= 1000000
+        && data.address is string && data.address.size() > 0 && data.address.size() <= 300
+        && data.listingType in ['sale', 'rent']
+        && isValidPropertyCategory(data.listingType, data.category)
+        && data.status in ['published', 'hidden']
+        && data.images is list && data.images.size() >= 1 && data.images.size() <= 20
+        && (!('featured' in data) || data.featured is bool)
+        && (!('description' in data) || (data.description is string && data.description.size() <= 20000));
+    }
+
+    function isValidUserData() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['fullName', 'email', 'role'])
+        && data.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'createdAt'])
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && data.email is string && data.email.size() > 5 && data.email.size() <= 254
+        && (request.auth.token.email == null || data.email == request.auth.token.email)
+        && (!('phone' in data) || (data.phone is string && data.phone.size() >= 8 && data.phone.size() <= 20))
+        && data.role == 'user';
+    }
+
+    // Validate khi user tự cập nhật hồ sơ (không cho thay đổi role/disabled)
+    function isValidUserUpdate() {
+      let data = request.resource.data;
+      return data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && data.email is string && data.email.size() > 5 && data.email.size() <= 254
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 20))
+        && data.keys().hasOnly(['fullName', 'email', 'phone', 'role', 'disabled', 'createdAt', 'updatedAt']);
+    }
+
+    function isValidArticleData() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['title', 'content', 'status', 'type'])
+        && data.keys().hasOnly(['title', 'content', 'status', 'type', 'image', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 100000
+        && data.type in ['news', 'consult', 'service']
+        && data.status in ['published', 'hidden'];
+    }
+
+    function isValidArticleUpdate() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['title', 'content', 'status', 'type', 'image', 'createdBy', 'createdAt', 'updatedAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.content is string && data.content.size() > 0 && data.content.size() <= 100000
+        && data.type in ['news', 'consult', 'service']
+        && data.status in ['published', 'hidden'];
+    }
+
+    function isValidMediaChunk() {
+      let data = request.resource.data;
+      return data.keys().hasAll(['mediaId', 'data', 'chunkIndex', 'totalChunks'])
+        && data.mediaId is string && data.mediaId.size() > 0 && data.mediaId.size() <= 100
+        && data.data is string && data.data.size() > 0 && data.data.size() <= 1048576
+        && data.chunkIndex is number && data.chunkIndex >= 0 && data.chunkIndex < data.totalChunks
+        && data.totalChunks is number && data.totalChunks > 0 && data.totalChunks <= 100;
+    }
+
+    match /properties/{propertyId} {
+      allow get: if isAdmin() || resource.data.status == 'published';
+      allow list: if isAdmin() || (resource.data.status == 'published' && request.query.limit != null && request.query.limit <= 50);
+      allow create: if isAdmin() && isValidPropertyData();
+      allow update: if isAdmin() && isValidPropertyUpdate();
+      allow delete: if isAdmin();
+    }
+
+    match /users/{userId} {
+      allow get: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && isOwner(userId) && isValidUserData();
+      allow update: if isSignedIn()
+        && (
+          (isOwner(userId) && isNotDisabled()
+            && request.resource.data.role == resource.data.role
+            && request.resource.data.get('disabled', false) == resource.data.get('disabled', false)
+            && isValidUserUpdate())
+          ||
+          isAdmin()
+        );
+      allow delete: if isAdmin();
+    }
+
+    match /media_chunks/{chunkId} {
+      allow get: if true;
+      allow list: if isAdmin() || (request.query.limit != null && request.query.limit <= 100);
+      allow create: if isAdmin() && isValidMediaChunk();
+      allow update: if isAdmin() && isValidMediaChunk();
+      allow delete: if isAdmin();
+    }
+
+    match /articles/{articleId} {
+      allow get: if isAdmin() || resource.data.status == 'published';
+      allow list: if isAdmin() || (resource.data.status == 'published' && request.query.limit != null && request.query.limit <= 50);
+      allow create: if isAdmin() && isValidArticleData();
+      allow update: if isAdmin() && isValidArticleUpdate();
+      allow delete: if isAdmin();
+    }
+  }
+}

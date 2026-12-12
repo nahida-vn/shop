@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng nhập — ???</title>
+<meta name="description" content="Đăng nhập vào tài khoản ??? để quản lý tin đăng bất động sản.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= FORM ĐĂNG NHẬP ================= -->
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <a href="index.html" class="auth-logo">
+      <img src="css/logo.png" alt="???" class="logo-img" width="47" height="60" fetchpriority="high">
+    </a>
+    <h1>Đăng nhập</h1>
+    <p class="auth-subtitle">Đăng nhập để lưu tin yêu thích và liên hệ với ???</p>
+
+    <div class="form-alert" id="form-alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="login-password">Mật khẩu</label>
+        <div class="password-field">
+          <input type="password" id="login-password" name="password" required autocomplete="current-password">
+          <button type="button" class="pw-toggle-btn" aria-label="Hiện mật khẩu" data-target="login-password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="forgot-wrapper">
+        <button type="button" id="forgot-password-btn" class="forgot-btn">Quên mật khẩu?</button>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Đăng nhập</button>
+    </form>
+
+    <p class="auth-switch">Chưa có tài khoản? <a href="register.html">Đăng ký ngay</a></p>
+    <a href="index.html" class="auth-back">← Về trang chủ</a>
+    <button class="theme-toggle theme-toggle-btn" type="button" aria-label="Chuyển đổi giao diện">
+      <span class="theme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-16"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Giao diện
+    </button>
+  </div>
+</div>
+
+<!-- ================= MODAL QUÊN MẬT KHẨU ================= -->
+<div id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-modal-title">
+  <div class="modal-inner">
+    <button id="forgot-modal-close" type="button" aria-label="Đóng" class="close-btn">&times;</button>
+    <h2 id="forgot-modal-title">Đặt lại mật khẩu</h2>
+    <p>Nhập email đăng ký của bạn. Chúng tôi sẽ gửi link đặt lại mật khẩu ngay lập tức.</p>
+    <div class="form-alert" id="forgot-alert"></div>
+    <form id="forgot-password-form" novalidate>
+      <div class="form-group">
+        <label for="forgot-email">Email</label>
+        <input type="email" id="forgot-email" name="email" required autocomplete="email" placeholder="example@email.com">
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Gửi email</button>
+    </form>
+  </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script type="module" src="/js/auth.js"></script>
+<script type="module" src="/js/theme.js"></script>
+</body>
+</html>

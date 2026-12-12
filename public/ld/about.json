@@ -1,0 +1,7 @@
+{
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "name": "Về ???",
+  "url": "https://???/about.html",
+  "isPartOf": { "@type": "WebSite", "name": "???", "url": "https://???/" }
+}

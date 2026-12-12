@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản trị — ???</title>
+<meta name="description" content="Trang quản trị hệ thống bất động sản ???.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="admin-guard" id="admin-guard">
+  <div class="guard-card">
+    <h2>Đang kiểm tra quyền truy cập...</h2>
+    <p>Vui lòng đợi trong giây lát.</p>
+  </div>
+</div>
+
+<div class="admin-shell hidden" id="admin-app">
+
+  <aside class="admin-sidebar">
+    <div class="logo">???</div>
+    <nav class="admin-nav">
+      <button type="button" data-panel="sale" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        BĐS Bán
+      </button>
+      <button type="button" data-panel="rent">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        BĐS Cho thuê
+      </button>
+      <button type="button" data-panel="news">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+        Tin tức pháp luật
+      </button>
+      <button type="button" data-panel="consult">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+        Tư vấn pháp lý
+      </button>
+      <button type="button" data-panel="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/></svg>
+        Dịch vụ pháp lý
+      </button>
+      <button type="button" data-panel="users">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Người dùng
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="admin-user">Xin chào, <b id="admin-name"></b></span>
+      <a href="index.html">Xem website</a>
+      <button type="button" id="logout-btn">Đăng xuất</button>
+    <button class="theme-toggle sidebar-toggle-btn" type="button" aria-label="Chuyển đổi giao diện" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true"></span>
+      <span>Giao diện</span>
+    </button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <h1>Trang quản trị</h1>
+    </div>
+
+    <!-- ===== GENERIC FORM (dùng chung cho BĐS + articles) ===== -->
+    <section class="admin-panel" id="panel-form">
+      <div class="panel-card">
+        <div class="form-alert" id="form-alert-admin"></div>
+        <form id="admin-form" class="admin-form" novalidate>
+          <div id="form-dynamic"></div>
+          <div class="form-actions" id="form-actions">
+            <button type="submit" class="btn btn-primary" id="form-submit-btn">Đăng</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Hủy chỉnh sửa</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== GENERIC LIST (dùng chung) ===== -->
+    <section class="admin-panel" id="panel-list">
+      <div class="panel-card">
+        <div class="table-toolbar">
+          <h2>Danh sách (<span id="list-count">0</span>)</h2>
+          <input type="text" id="list-search" placeholder="Tìm kiếm...">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead id="list-thead"></thead>
+            <tbody id="list-tbody">
+              <tr><td colspan="6" class="state-message">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PANEL: NGƯỜI DÙNG ===== -->
+    <section class="admin-panel" id="panel-users">
+      <div class="panel-card">
+        <div class="table-toolbar">
+          <h2>Danh sách người dùng (<span id="total-users-count">0</span>)</h2>
+          <input type="text" id="user-search" placeholder="Tìm theo tên, email...">
+        </div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <tr><td colspan="6" class="state-message">Đang tải...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script type="module" src="/js/admin.js"></script>
+<script type="module" src="/js/theme.js"></script>
+</body>
+</html>

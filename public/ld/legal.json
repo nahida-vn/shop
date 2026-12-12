@@ -1,0 +1,7 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Pháp lý nhà đất",
+  "url": "https://???/legal.html",
+  "isPartOf": { "@type": "WebSite", "name": "???", "url": "https://???/" }
+}

@@ -1,0 +1,8 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Bất động sản cho thuê",
+  "description": "Bất động sản cho thuê tại ???",
+  "url": "https://???/rental.html",
+  "isPartOf": { "@type": "WebSite", "name": "???", "url": "https://???/" }
+}

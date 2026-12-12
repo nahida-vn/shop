@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng ký — ???</title>
+<meta name="description" content="Đăng ký tài khoản ??? để đăng tin bất động sản và quản lý giao dịch.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin>
+<script src="/js/theme-init.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= FORM ĐĂNG KÝ ================= -->
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <a href="index.html" class="auth-logo">
+      <img src="css/logo.png" alt="???" class="logo-img" width="47" height="60" fetchpriority="high">
+    </a>
+    <h1>Tạo tài khoản</h1>
+    <p class="auth-subtitle">Đăng ký để lưu tin yêu thích và liên hệ với ???</p>
+
+    <div class="form-alert" id="form-alert"></div>
+
+    <form id="register-form" novalidate>
+      <div class="form-group">
+        <label for="reg-fullname">Họ và tên</label>
+        <input type="text" id="reg-fullname" name="fullName" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label for="reg-phone">Số điện thoại</label>
+        <input type="tel" id="reg-phone" name="phone" required autocomplete="tel">
+      </div>
+      <div class="form-group">
+        <label for="reg-email">Email</label>
+        <input type="email" id="reg-email" name="email" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label for="reg-password">Mật khẩu</label>
+        <div class="password-field">
+          <input type="password" id="reg-password" name="password" required minlength="6" autocomplete="new-password">
+          <button type="button" class="pw-toggle-btn" aria-label="Hiện mật khẩu" data-target="reg-password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+        <span class="field-hint">Tối thiểu 6 ký tự</span>
+      </div>
+      <div class="form-group">
+        <label for="reg-password-confirm">Nhập lại mật khẩu</label>
+        <div class="password-field">
+          <input type="password" id="reg-password-confirm" name="passwordConfirm" required minlength="6" autocomplete="new-password">
+          <button type="button" class="pw-toggle-btn" aria-label="Hiện mật khẩu" data-target="reg-password-confirm">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Đăng ký</button>
+    </form>
+
+    <p class="auth-switch">Đã có tài khoản? <a href="login.html">Đăng nhập</a></p>
+    <a href="index.html" class="auth-back">← Về trang chủ</a>
+    <button class="theme-toggle theme-toggle-btn" type="button" aria-label="Chuyển đổi giao diện">
+      <span class="theme-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-16"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Giao diện
+    </button>
+  </div>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script type="module" src="/js/auth.js"></script>
+<script type="module" src="/js/theme.js"></script>
+</body>
+</html>
+
